@@ -18,19 +18,22 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import DeleteIcon from "@mui/icons-material/Delete";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import StarIcon from "@mui/icons-material/Star";
+import { yellow, purple, blue, green, pink } from "@mui/material/colors";
+import type { SelectChangeEvent } from "@mui/material/Select";
 import { type Category } from "../types/category";
 import { type Task } from "../types/task";
+
+const categories: Category[] = [
+  { id: 1, task_category: "Arbete" },
+  { id: 2, task_category: "Privat" },
+  { id: 3, task_category: "Skola" },
+  { id: 4, task_category: "Shopping" },
+  { id: 5, task_category: "Viktigt" },
+];
 
 export default function TodoApp() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [input, setInput] = useState<string>("");
-  const [categories] = useState<Category[]>([
-    { id: 1, task_category: "Arbete" },
-    { id: 2, task_category: "Privat" },
-    { id: 3, task_category: "Skola" },
-    { id: 4, task_category: "Shopping" },
-    { id: 5, task_category: "Viktigt" },
-  ]);
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
     null
   );
@@ -46,7 +49,7 @@ export default function TodoApp() {
 
     const newTask: Task = {
       id: Date.now(),
-      title: input,
+      title: input.trim(),
       completed: false,
       important: false,
       task_category_id: selectedCategoryId,
@@ -55,6 +58,24 @@ export default function TodoApp() {
     setTasks([newTask, ...tasks]);
     setInput("");
     setSelectedCategoryId(null);
+  };
+
+  const getCategoryChipStyles = (category?: Category) => {
+    const baseTextColor = "#ffffff";
+    switch (category?.task_category) {
+      case "Arbete":
+        return { backgroundColor: green[500], color: baseTextColor };
+      case "Privat":
+        return { backgroundColor: blue[500], color: baseTextColor };
+      case "Skola":
+        return { backgroundColor: purple[500], color: baseTextColor };
+      case "Shopping":
+        return { backgroundColor: pink[500], color: baseTextColor };
+      case "Viktigt":
+        return { backgroundColor: yellow[700], color: baseTextColor };
+      default:
+        return { backgroundColor: "#9e9e9e", color: baseTextColor };
+    }
   };
 
   return (
@@ -83,7 +104,7 @@ export default function TodoApp() {
           Mina uppgifter
         </Typography>
 
-        <Box sx={{ display: "flex", gap: 1, mb: 2 }}>
+        <Box sx={{ display: "flex", mb: 2 }}>
           <TextField
             fullWidth
             placeholder="Lägg till ny uppgift..."
@@ -93,11 +114,22 @@ export default function TodoApp() {
           />
         </Box>
 
-        <Box sx={{ display: "flex", gap: 1, mb: 2 }}>
-          <Select fullWidth displayEmpty value={selectedCategoryId || ""}>
-            <MenuItem value="">Välj kategori</MenuItem>
+        <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
+          <Select
+            fullWidth
+            displayEmpty
+            value={selectedCategoryId === null ? "" : String(selectedCategoryId)}
+            onChange={(e: SelectChangeEvent<string>) =>
+              setSelectedCategoryId(e.target.value === "" ? null : Number(e.target.value))
+            }
+          >
+            <MenuItem value="" disabled>
+              Välj kategori
+            </MenuItem>
             {categories.map((c) => (
-              <MenuItem key={c.id}>{c.task_category}</MenuItem>
+              <MenuItem key={c.id} value={String(c.id)}>
+                {c.task_category}
+              </MenuItem>
             ))}
           </Select>
           <Button
@@ -112,7 +144,7 @@ export default function TodoApp() {
 
         <Box>
           {tasks.length === 0 && (
-            <Typography align="center" color="textSecondary" sx={{ mt: 2 }}>
+            <Typography align="center" color="text.secondary" sx={{ mt: 2 }}>
               Inga uppgifter än. Lägg till en ovan!
             </Typography>
           )}
@@ -142,12 +174,20 @@ export default function TodoApp() {
 
                 {task.task_category_id && (
                   <Chip
-                    size="small"
+                    size="medium"
                     label={
                       categories.find((c) => c.id === task.task_category_id)
-                        ?.task_category
+                        ?.task_category ?? ""
                     }
-                    sx={{ ml: 1 }}
+                    sx={{
+                      ml: 1,
+                      mr: 2,
+                      letterSpacing: "2px",
+                      fontWeight: 500,
+                      ...getCategoryChipStyles(
+                        categories.find((c) => c.id === task.task_category_id)
+                      ),
+                    }}
                   />
                 )}
 
