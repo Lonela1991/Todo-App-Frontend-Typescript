@@ -40,11 +40,11 @@ export const TaskList = ({
 
           <CategoryChip category={category} />
 
-          <IconButton onClick={() => onToggleImportant(task.id)} edge="end">
+          <IconButton onClick={() => onToggleImportant(task.id)} edge="end" sx={{ ml: 1 }}>
             <Star color={task.important ? 'warning' : 'disabled'} />
           </IconButton>
 
-          <IconButton onClick={() => onDelete(task.id)} sx={{ ml: 3 }} edge="end">
+          <IconButton onClick={() => onDelete(task.id)} sx={{ ml: 1 }} edge="end">
             <Delete color="error" />
           </IconButton>
         </ListItem>
