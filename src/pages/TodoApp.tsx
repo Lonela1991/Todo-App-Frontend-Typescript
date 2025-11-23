@@ -1,52 +1,36 @@
-import {
-  useState,
-  useEffect,
-  type ChangeEvent,
-  type KeyboardEvent,
-} from "react";
-import {
-  Button,
-  Box,
-  MenuItem,
-  Paper,
-  Select,
-  TextField,
-  Typography,
-} from "@mui/material";
-import { Add } from "@mui/icons-material";
-import type { SelectChangeEvent } from "@mui/material/Select";
-import type { Category } from "../types/category";
-import type { Task } from "../types/task";
-import { TaskList } from "../components/TaskList";
+import { useState, useEffect, type ChangeEvent, type KeyboardEvent } from 'react';
+import { Button, Box, MenuItem, Paper, Select, TextField, Typography } from '@mui/material';
+import { Add } from '@mui/icons-material';
+import type { SelectChangeEvent } from '@mui/material/Select';
+import type { Category } from '../types/category';
+import type { Task } from '../types/task';
+import { TaskList } from '../components/TaskList';
 
 const categories: Category[] = [
-  { id: 1, task_category: "Arbete" },
-  { id: 2, task_category: "Privat" },
-  { id: 3, task_category: "Skola" },
-  { id: 4, task_category: "Shopping" },
-  { id: 5, task_category: "Viktigt" },
+  { id: 1, task_category: 'Arbete' },
+  { id: 2, task_category: 'Privat' },
+  { id: 3, task_category: 'Skola' },
+  { id: 4, task_category: 'Shopping' },
+  { id: 5, task_category: 'Viktigt' },
 ];
 
 const getStoredTasks = () => {
-  const stored = localStorage.getItem("tasks");
+  const stored = localStorage.getItem('tasks');
   return stored ? JSON.parse(stored) : [];
 };
 
 export default function TodoApp() {
   const [tasks, setTasks] = useState<Task[]>(getStoredTasks);
-  const [input, setInput] = useState<string>("");
-  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
-    null
-  );
+  const [input, setInput] = useState<string>('');
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
 
   useEffect(() => {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
+    localStorage.setItem('tasks', JSON.stringify(tasks));
   }, [tasks]);
 
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) =>
-    setInput(e.target.value);
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => setInput(e.target.value);
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") addTaskHandler();
+    if (e.key === 'Enter') addTaskHandler();
   };
 
   const addTaskHandler = () => {
@@ -61,20 +45,16 @@ export default function TodoApp() {
     };
 
     setTasks([newTask, ...tasks]);
-    setInput("");
+    setInput('');
     setSelectedCategoryId(null);
   };
 
   const toggleCompleted = (id: number) => {
-    setTasks(
-      tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
-    );
+    setTasks(tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)));
   };
 
   const toggleImportant = (id: number) => {
-    setTasks(
-      tasks.map((t) => (t.id === id ? { ...t, important: !t.important } : t))
-    );
+    setTasks(tasks.map((t) => (t.id === id ? { ...t, important: !t.important } : t)));
   };
 
   const deleteTask = (id: number) => {
@@ -84,22 +64,22 @@ export default function TodoApp() {
   return (
     <Box
       sx={{
-        minHeight: "100vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "flex-start",
-        bgcolor: "grey.100",
+        minHeight: '100vh',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'flex-start',
+        bgcolor: 'grey.100',
         p: 2,
       }}
     >
       <Paper
         sx={{
-          width: "100%",
+          width: '100%',
           maxWidth: 800,
           p: 3,
           mt: 2,
-          display: "flex",
-          flexDirection: "column",
+          display: 'flex',
+          flexDirection: 'column',
         }}
         elevation={3}
       >
@@ -107,7 +87,7 @@ export default function TodoApp() {
           Mina uppgifter
         </Typography>
 
-        <Box sx={{ display: "flex", mb: 2 }}>
+        <Box sx={{ display: 'flex', mb: 2 }}>
           <TextField
             fullWidth
             placeholder="Lägg till ny uppgift..."
@@ -117,17 +97,13 @@ export default function TodoApp() {
           />
         </Box>
 
-        <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
+        <Box sx={{ display: 'flex', gap: 2, mb: 2 }}>
           <Select
             fullWidth
             displayEmpty
-            value={
-              selectedCategoryId === null ? "" : String(selectedCategoryId)
-            }
+            value={selectedCategoryId === null ? '' : String(selectedCategoryId)}
             onChange={(e: SelectChangeEvent<string>) =>
-              setSelectedCategoryId(
-                e.target.value === "" ? null : Number(e.target.value)
-              )
+              setSelectedCategoryId(e.target.value === '' ? null : Number(e.target.value))
             }
           >
             <MenuItem value="" disabled>
@@ -142,7 +118,7 @@ export default function TodoApp() {
           <Button
             variant="contained"
             onClick={addTaskHandler}
-            sx={{ flexShrink: 0, whiteSpace: "nowrap" }}
+            sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
           >
             <Add sx={{ mr: 1 }} />
             Lägg till

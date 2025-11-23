@@ -1,13 +1,8 @@
-import {
-  IconButton,
-  List,
-  ListItem,
-  ListItemText,
-} from "@mui/material";
-import { CheckCircle, Delete, RadioButtonUnchecked, Star } from "@mui/icons-material";
-import type { Category } from "../types/category";
-import type { Task } from "../types/task";
-import { CategoryChip } from "./CategoryChip";
+import { IconButton, List, ListItem, ListItemText } from '@mui/material';
+import { CheckCircle, Delete, RadioButtonUnchecked, Star } from '@mui/icons-material';
+import type { Category } from '../types/category';
+import type { Task } from '../types/task';
+import { CategoryChip } from './CategoryChip';
 
 interface TaskListProps {
   tasks: Task[];
@@ -29,7 +24,7 @@ export const TaskList = ({
       const category = categories.find((c) => c.id === task.task_category_id) ?? null;
 
       return (
-        <ListItem key={task.id} sx={{ display: "flex", alignItems: "center" }}>
+        <ListItem key={task.id} sx={{ display: 'flex', alignItems: 'center' }}>
           <IconButton onClick={() => onToggleCompleted(task.id)}>
             {task.completed ? <CheckCircle color="success" /> : <RadioButtonUnchecked />}
           </IconButton>
@@ -37,7 +32,7 @@ export const TaskList = ({
           <ListItemText
             primary={task.title}
             sx={{
-              textDecoration: task.completed ? "line-through" : "none",
+              textDecoration: task.completed ? 'line-through' : 'none',
               fontWeight: task.important && !task.completed ? 600 : 400,
               ml: 1,
             }}
@@ -46,7 +41,7 @@ export const TaskList = ({
           <CategoryChip category={category} />
 
           <IconButton onClick={() => onToggleImportant(task.id)} edge="end">
-            <Star color={task.important ? "warning" : "disabled"} />
+            <Star color={task.important ? 'warning' : 'disabled'} />
           </IconButton>
 
           <IconButton onClick={() => onDelete(task.id)} sx={{ ml: 3 }} edge="end">

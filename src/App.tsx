@@ -1,7 +1,7 @@
 import TodoApp from './pages/TodoApp';
 
 function App() {
-  return <TodoApp />
+  return <TodoApp />;
 }
 
-export default App
+export default App;

@@ -1,4 +1,4 @@
-export type TaskCategory = "Arbete" |"Privat" | "Skola" | "Shopping" | "Viktigt"
+export type TaskCategory = 'Arbete' | 'Privat' | 'Skola' | 'Shopping' | 'Viktigt';
 
 export interface Category {
   id: number;
