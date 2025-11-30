@@ -14,9 +14,33 @@ const categories: Category[] = [
   { id: 5, task_category: 'Viktigt' },
 ];
 
-const getStoredTasks = () => {
+const getStoredTasks = (): Task[] => {
   const stored = localStorage.getItem('tasks');
-  return stored ? JSON.parse(stored) : [];
+  if (!stored) return [];
+
+  try {
+    const parsed: unknown = JSON.parse(stored);
+
+    if (!Array.isArray(parsed)) return [];
+
+    const isTask = (obj: unknown): obj is Task => {
+      if (typeof obj !== 'object' || obj === null) return false;
+      const o = obj as Record<string, unknown>;
+      return (
+        typeof o.id === 'number' &&
+        typeof o.title === 'string' &&
+        typeof o.completed === 'boolean' &&
+        typeof o.important === 'boolean' &&
+        (o.task_category_id === undefined ||
+          o.task_category_id === null ||
+          typeof o.task_category_id === 'number')
+      );
+    };
+
+    return parsed.filter(isTask);
+  } catch {
+    return [];
+  }
 };
 
 export default function TodoApp() {
@@ -28,7 +52,10 @@ export default function TodoApp() {
     localStorage.setItem('tasks', JSON.stringify(tasks));
   }, [tasks]);
 
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => setInput(e.target.value);
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setInput(e.target.value);
+  };
+
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') addTaskHandler();
   };
@@ -82,6 +109,7 @@ export default function TodoApp() {
           flexDirection: 'column',
         }}
         elevation={3}
+        data-cy="todo-app"
       >
         <Typography variant="h4" align="center" gutterBottom>
           Mina uppgifter
@@ -94,6 +122,7 @@ export default function TodoApp() {
             value={input}
             onChange={handleInputChange}
             onKeyDown={handleKeyDown}
+            data-cy="task-input"
           />
         </Box>
 
@@ -102,15 +131,16 @@ export default function TodoApp() {
             fullWidth
             displayEmpty
             value={selectedCategoryId === null ? '' : String(selectedCategoryId)}
-            onChange={(e: SelectChangeEvent<string>) =>
-              setSelectedCategoryId(e.target.value === '' ? null : Number(e.target.value))
-            }
+            onChange={(e: SelectChangeEvent) => {
+              setSelectedCategoryId(e.target.value === '' ? null : Number(e.target.value));
+            }}
+            data-cy="category-select"
           >
             <MenuItem value="" disabled>
               Välj kategori
             </MenuItem>
             {categories.map((c) => (
-              <MenuItem key={c.id} value={String(c.id)}>
+              <MenuItem key={c.id} value={String(c.id)} data-cy={`category-${String(c.id)}`}>
                 {c.task_category}
               </MenuItem>
             ))}
@@ -119,15 +149,16 @@ export default function TodoApp() {
             variant="contained"
             onClick={addTaskHandler}
             sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
+            data-cy="add-task-btn"
           >
             <Add sx={{ mr: 1 }} />
             Lägg till
           </Button>
         </Box>
 
-        <Box>
+        <Box data-cy="task-list">
           {tasks.length === 0 ? (
-            <Typography align="center" color="text.secondary" sx={{ mt: 2 }}>
+            <Typography align="center" color="text.secondary" sx={{ mt: 2 }} data-cy="empty-state">
               Inga uppgifter än. Lägg till en ovan!
             </Typography>
           ) : (

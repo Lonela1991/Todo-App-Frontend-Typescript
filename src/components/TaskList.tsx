@@ -24,8 +24,13 @@ export const TaskList = ({
       const category = categories.find((c) => c.id === task.task_category_id) ?? null;
 
       return (
-        <ListItem key={task.id} sx={{ display: 'flex', alignItems: 'center' }}>
-          <IconButton onClick={() => onToggleCompleted(task.id)}>
+        <ListItem key={task.id} sx={{ display: 'flex', alignItems: 'center' }} data-cy="task-item">
+          <IconButton
+            onClick={() => {
+              onToggleCompleted(task.id);
+            }}
+            data-cy="toggle-completed"
+          >
             {task.completed ? <CheckCircle color="success" /> : <RadioButtonUnchecked />}
           </IconButton>
 
@@ -36,15 +41,30 @@ export const TaskList = ({
               fontWeight: task.important && !task.completed ? 600 : 400,
               ml: 1,
             }}
+            data-cy="task-title"
           />
 
           <CategoryChip category={category} />
 
-          <IconButton onClick={() => onToggleImportant(task.id)} edge="end" sx={{ ml: 1 }}>
+          <IconButton
+            onClick={() => {
+              onToggleImportant(task.id);
+            }}
+            edge="end"
+            sx={{ ml: 1 }}
+            data-cy="toggle-important"
+          >
             <Star color={task.important ? 'warning' : 'disabled'} />
           </IconButton>
 
-          <IconButton onClick={() => onDelete(task.id)} sx={{ ml: 1 }} edge="end">
+          <IconButton
+            onClick={() => {
+              onDelete(task.id);
+            }}
+            sx={{ ml: 1 }}
+            edge="end"
+            data-cy="delete-task"
+          >
             <Delete color="error" />
           </IconButton>
         </ListItem>

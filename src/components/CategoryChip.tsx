@@ -27,5 +27,11 @@ export const CategoryChip = ({ category }: CategoryChipProps) => {
 
   if (!category) return null;
 
-  return <Chip label={category.task_category} sx={{ ml: 1, ...getCategoryChipStyles() }} />;
+  return (
+    <Chip
+      label={category.task_category}
+      sx={{ ml: 1, ...getCategoryChipStyles() }}
+      data-cy="category-chip"
+    />
+  );
 };
